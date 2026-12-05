@@ -258,6 +258,14 @@ function addLeaf(origin, axis, az, L, wRatio = 0.14, dCol = [0.10, 0.26, 0.08], 
   }
 }
 
+// Ring of leaves behind a domed arrangement; angles are on-screen degrees (0 = right, 90 = up)
+function addLeafCollar(angles, L, wRatio, dCol, lCol) {
+  for (const deg of angles) {
+    const a = (deg * Math.PI) / 180;
+    addLeaf([Math.cos(a) * 0.25, 0.25 + Math.sin(a) * 0.25, -0.40], [0, 0, 1], a, L, wRatio, dCol, lCol, 4200);
+  }
+}
+
 // ============================================================================
 // 3. SPECIES 1: STARGAZER LILY
 // ============================================================================
@@ -514,13 +522,16 @@ function addRose(center, axis, L, opts = {}) {
 
 function buildRoseScene() {
   const root = [0.04, -2.55, -0.25];
+  // Domed hand-tied arrangement: front bloom in the middle, the others set back and facing outward
   const blooms = [
-    { c: [-0.04, 0.26, 0.36], a: [-0.04, 0.34, 0.94], L: 1.02, petals: 24, variant: 'crimson' },
-    { c: [-0.66, 0.72, 0.05], a: [-0.46, 0.48, 0.75], L: 0.86, petals: 21, variant: 'blush' },
-    { c: [0.68, 0.56, 0.12],  a: [0.46, 0.42, 0.78],  L: 0.88, petals: 22, variant: 'coral' },
-    { c: [-0.56, -0.68, 0.18],a: [-0.42, -0.18, 0.89],L: 0.84, petals: 20, variant: 'crimson' },
-    { c: [0.60, -0.62, 0.14], a: [0.44, -0.16, 0.88], L: 0.82, petals: 20, variant: 'blush' }
+    { c: [0.00, 0.30, 0.55],   a: [0.00, 0.28, 0.96],   L: 0.74, petals: 24, variant: 'crimson' },
+    { c: [-0.76, 1.08, -0.10], a: [-0.52, 0.54, 0.66],  L: 0.67, petals: 21, variant: 'blush' },
+    { c: [0.78, 1.02, -0.08],  a: [0.54, 0.50, 0.68],   L: 0.67, petals: 22, variant: 'coral' },
+    { c: [-0.90, -0.28, 0.08], a: [-0.62, -0.08, 0.78], L: 0.65, petals: 20, variant: 'crimson' },
+    { c: [0.90, -0.32, 0.08],  a: [0.62, -0.08, 0.78],  L: 0.65, petals: 20, variant: 'blush' }
   ];
+  // Foliage collar behind the blooms to separate them
+  addLeafCollar([90, 180, 0, 222, 318, 270], 1.30, 0.22, [0.10, 0.24, 0.08], [0.26, 0.46, 0.15]);
   for (const b of blooms) {
     const ax = norm(b.a);
     const ctrl = [b.c[0] - ax[0] * 0.75, b.c[1] - ax[1] * 0.75 - 0.35, b.c[2] - ax[2] * 0.75 - 0.12];
@@ -795,18 +806,19 @@ function addSunflower(center, axis, L, opts = {}) {
 function buildSunflowerScene() {
   const root = [0.04, -2.58, -0.25];
   const blooms = [
-    { c: [-0.14, 0.54, 0.28],  a: [-0.16, 0.24, 0.96], L: 1.08, rays: 30 },
-    { c: [0.64, -0.10, 0.22],  a: [0.42, 0.10, 0.90],  L: 0.92, rays: 26 },
-    { c: [-0.62, -0.58, 0.16], a: [-0.46, -0.16, 0.87],L: 0.86, rays: 24 }
+    { c: [0.00, 1.08, -0.05],  a: [0.00, 0.42, 0.91],   L: 0.86, rays: 30 },
+    { c: [0.90, -0.30, 0.22],  a: [0.46, -0.04, 0.89],  L: 0.80, rays: 26 },
+    { c: [-0.90, -0.26, 0.20], a: [-0.46, -0.02, 0.89], L: 0.80, rays: 24 }
   ];
+  addLeafCollar([150, 30, 270], 1.35, 0.30, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15]);
   for (const b of blooms) {
     const ax = norm(b.a);
     const ctrl = [b.c[0] - ax[0] * 0.65, b.c[1] - ax[1] * 0.65 - 0.35, b.c[2] - ax[2] * 0.65 - 0.15];
     addStem(b.c, ctrl, root, 0.038, 3800, [0.16, 0.30, 0.09], [0.34, 0.52, 0.16]);
     addSunflower(b.c, b.a, b.L, b);
   }
-  addLeaf([-0.10, -1.25, -0.22], [-0.55, 0.68, 0.48], 3.0, 1.05, 0.34, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15], 4600);
-  addLeaf([0.14, -1.15, -0.20], [0.55, 0.68, 0.48], 0.1, 1.02, 0.34, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15], 4600);
+  addLeaf([-0.10, -1.55, -0.22], [-0.55, 0.68, 0.22], 3.0, 1.05, 0.34, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15], 4600);
+  addLeaf([0.14, -1.55, -0.20], [0.55, 0.68, 0.22], 0.1, 1.02, 0.34, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15], 4600);
   addLeaf([0.02, -1.72, -0.16], [0.05, 0.78, 0.62], 1.6, 0.92, 0.32, [0.12, 0.26, 0.08], [0.28, 0.48, 0.15], 4000);
   addConnections(5400, [1.0, 0.96, 0.86]);
 }
@@ -887,8 +899,17 @@ function buildLavenderScene() {
     { top: [-0.96, 0.88, -0.06], mid: [-0.58, -0.18, 0.02],spkBase: [-0.60, -0.15, 0.00] },
     { top: [0.94, 0.92, -0.04],  mid: [0.56, -0.15, 0.04], spkBase: [0.58, -0.12, 0.02] },
     { top: [-0.28, 1.12, 0.34],  mid: [-0.16, -0.06, 0.28],spkBase: [-0.18, -0.04, 0.28] },
-    { top: [0.28, 1.06, 0.32],   mid: [0.16, -0.08, 0.26], spkBase: [0.18, -0.06, 0.26] }
+    { top: [0.28, 1.06, 0.32],   mid: [0.16, -0.08, 0.26], spkBase: [0.18, -0.06, 0.26] },
+    { top: [-0.34, 1.76, -0.22], mid: [-0.20, 0.52, -0.16],spkBase: [-0.21, 0.55, -0.16] },
+    { top: [0.36, 1.72, -0.20],  mid: [0.20, 0.50, -0.14], spkBase: [0.21, 0.52, -0.14] },
+    { top: [-0.84, 1.56, -0.30], mid: [-0.48, 0.40, -0.22],spkBase: [-0.50, 0.42, -0.22] },
+    { top: [0.86, 1.58, -0.30],  mid: [0.50, 0.42, -0.22], spkBase: [0.52, 0.44, -0.22] },
+    { top: [-1.36, 0.40, -0.10], mid: [-0.86, -0.58, -0.06],spkBase: [-0.88, -0.55, -0.06] },
+    { top: [1.34, 0.44, -0.12],  mid: [0.84, -0.55, -0.08], spkBase: [0.86, -0.52, -0.08] }
   ];
+
+  // widen the same arrangement so the extra stalks have room
+  for (const s of stalks) for (const p of [s.top, s.mid, s.spkBase]) p[0] *= 1.35;
 
   for (const s of stalks) {
     const stemCtrl = [s.mid[0] * 0.55, (s.spkBase[1] + root[1]) * 0.5, s.mid[2] * 0.55 - 0.05];
@@ -904,6 +925,9 @@ function buildLavenderScene() {
   ];
   for (const [ax, ay, az, rot, len] of leafSpecs) {
     addLeaf([0.02, -2.35, -0.14], [ax, ay, az], rot, len, 0.075, [0.20, 0.34, 0.24], [0.48, 0.64, 0.50], 2100);
+    // second, higher tier and a wider outer tier to thicken the foliage
+    addLeaf([0.02, -1.75, -0.18], [ax * 0.8, ay, az], rot, len * 0.92, 0.075, [0.20, 0.34, 0.24], [0.48, 0.64, 0.50], 2000);
+    addLeaf([0.02, -2.10, -0.20], [ax * 1.5, ay * 0.7, az * 0.5], rot, len, 0.070, [0.18, 0.30, 0.22], [0.44, 0.58, 0.46], 1900);
   }
   addConnections(5400, [0.92, 0.88, 1.0]);
 }
@@ -1281,51 +1305,51 @@ function buildTulipScene() {
 function buildBouquetScene() {
   const root = [0.02, -2.62, -0.22];
 
-  const lilyPos = [-0.06, 0.16, 0.44];
-  const lilyAx = [-0.05, 0.22, 0.97];
+  // Domed hand-tied arrangement: lily in front, other heads set back and facing outward
+  const lilyPos = [0.00, 0.20, 0.60];
   addStem(lilyPos, [-0.04, -1.15, 0.18], root, 0.030, 3200);
-  addLily(lilyPos, lilyAx, 1.02, { n: 8500 });
+  addLily(lilyPos, [0.00, 0.22, 0.97], 0.90, { n: 8500 });
 
-  const sunPos = [0.06, 1.02, 0.06];
-  const sunAx = [0.04, 0.34, 0.94];
-  addStem(sunPos, [0.05, -0.75, -0.05], root, 0.034, 3400);
-  addSunflower(sunPos, sunAx, 0.88, { rays: 26 });
+  const sunPos = [0.00, 1.34, -0.20];
+  addStem(sunPos, [0.05, -0.75, -0.30], root, 0.034, 3400);
+  addSunflower(sunPos, [0.00, 0.46, 0.89], 0.74, { rays: 26 });
 
-  const spidPos = [-0.74, 0.64, 0.14];
-  const spidAx = [-0.44, 0.66, 0.61];
-  addStem(spidPos, [-0.42, -0.95, -0.04], root, 0.024, 3000);
-  addSpiderUmbel(spidPos, spidAx, { count: 6, L: 0.56, pedicel: 0.15, forward: 0.22, ptsPerTepal: 1450 });
+  const spidPos = [-1.02, 0.82, -0.05];
+  addStem(spidPos, [-0.50, -0.95, -0.14], root, 0.024, 3000);
+  addSpiderUmbel(spidPos, [-0.55, 0.60, 0.58], { count: 6, L: 0.45, pedicel: 0.13, forward: 0.22, ptsPerTepal: 1450 });
 
-  const hydPos = [0.74, 0.56, 0.14];
-  const hydAx = [0.44, 0.32, 0.84];
-  addStem(hydPos, [0.44, -0.95, -0.04], root, 0.032, 3200);
-  addHydrangeaHead(hydPos, hydAx, 0.62, 'blue');
+  const hydPos = [1.04, 0.76, -0.02];
+  addStem(hydPos, [0.52, -0.95, -0.14], root, 0.032, 3200);
+  addHydrangeaHead(hydPos, [0.55, 0.42, 0.72], 0.55, 'blue');
 
-  const rose1Pos = [-0.62, -0.54, 0.22];
-  const rose1Ax = [-0.44, -0.10, 0.89];
-  addStem(rose1Pos, [-0.34, -1.55, 0.02], root, 0.028, 3000);
-  addRose(rose1Pos, rose1Ax, 0.82, { petals: 20, variant: 'crimson' });
+  const rose1Pos = [-0.82, -0.44, 0.22];
+  addStem(rose1Pos, [-0.40, -1.55, 0.02], root, 0.028, 3000);
+  addRose(rose1Pos, [-0.56, -0.08, 0.82], 0.66, { petals: 20, variant: 'crimson' });
 
-  const rose2Pos = [0.60, -0.52, 0.20];
-  const rose2Ax = [0.44, -0.10, 0.89];
-  addStem(rose2Pos, [0.34, -1.55, 0.02], root, 0.028, 3000);
-  addRose(rose2Pos, rose2Ax, 0.80, { petals: 20, variant: 'blush' });
+  const rose2Pos = [0.82, -0.46, 0.22];
+  addStem(rose2Pos, [0.40, -1.55, 0.02], root, 0.028, 3000);
+  addRose(rose2Pos, [0.56, -0.08, 0.82], 0.66, { petals: 20, variant: 'blush' });
 
-  const lavStalks = [
-    { top: [-0.44, 1.38, -0.12], mid: [-0.26, 0.18, -0.04], base: [-0.28, 0.20, -0.06] },
-    { top: [0.46, 1.34, -0.10],  mid: [0.28, 0.16, -0.02],  base: [0.30, 0.18, -0.04] },
-    { top: [-0.94, 0.12, -0.04], mid: [-0.56, -0.78, -0.08],base: [-0.58, -0.75, -0.10] },
-    { top: [0.94, 0.08, -0.04],  mid: [0.56, -0.80, -0.08], base: [0.58, -0.78, -0.10] }
-  ];
-  for (const s of lavStalks) {
-    addStem(s.base, [s.mid[0] * 0.55, (s.base[1] + root[1]) * 0.5, -0.14], root, 0.018, 2200, [0.20, 0.32, 0.22], [0.42, 0.56, 0.42]);
-    addStem(s.top, s.mid, s.base, 0.015, 1100, [0.24, 0.34, 0.28], [0.46, 0.58, 0.48]);
-    addLavenderSpike(s.base, s.top, s.mid, 1.02);
+  for (const side of [-1, 1]) {
+    const tulipPos = [side * 1.55, 0.14, 0.10];
+    addTulipStem(tulipPos, [side * 0.80, -1.20, -0.08], root, 0.028);
+    addTulip(tulipPos, [side * 0.60, 0.30, 0.74], 0.60, { open: 0.12, n: 7000 });
   }
 
-  addLeaf([-0.14, -1.25, -0.22], [-0.55, 0.70, 0.45], 3.0, 0.96, 0.24);
-  addLeaf([0.16, -1.18, -0.20], [0.55, 0.70, 0.45], 0.1, 0.94, 0.24);
-  addLeaf([0.00, -1.68, -0.15], [0.02, 0.80, 0.58], 1.5, 0.88, 0.22);
+  // Lavender spikes fan out through the gaps around the rim
+  const lavStalks = [
+    { top: [-0.80, 1.96, -0.20], mid: [-0.56, 1.16, -0.30], base: [-0.38, 0.55, -0.30] },
+    { top: [0.80, 1.92, -0.20],  mid: [0.56, 1.14, -0.30],  base: [0.38, 0.53, -0.30] },
+    { top: [-1.80, 0.34, -0.10], mid: [-1.20, 0.08, -0.22], base: [-0.62, -0.30, -0.24] },
+    { top: [1.80, 0.30, -0.10],  mid: [1.20, 0.05, -0.22],  base: [0.62, -0.32, -0.24] }
+  ];
+  for (const s of lavStalks) {
+    addStem(s.base, [s.mid[0] * 0.40, (s.base[1] + root[1]) * 0.5, -0.24], root, 0.018, 2200, [0.20, 0.32, 0.22], [0.42, 0.56, 0.42]);
+    addStem(s.top, s.mid, s.base, 0.015, 1100, [0.24, 0.34, 0.28], [0.46, 0.58, 0.48]);
+    addLavenderSpike(s.base, s.top, s.mid, 0.95);
+  }
+
+  addLeafCollar([58, 122, 168, 12, 218, 322, 270], 1.40, 0.18);
   addConnections(5800, [1.0, 0.95, 0.95]);
 }
 
