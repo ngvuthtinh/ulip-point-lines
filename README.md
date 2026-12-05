@@ -27,7 +27,7 @@ Even if you have **never written a single line of code in your life**, you can r
 ---
 
 ## 🎮 How to Play With It
-* **Change flowers:** Click the buttons at the bottom, press your **Left / Right arrow keys**, or press **`1` to `7`** on your keyboard.
+* **Change flowers:** Click the buttons at the bottom, press your **Left / Right arrow keys**, or press **`1` to `8`** on your keyboard.
 * **Move around:** Move your mouse (or drag with one finger on your phone).
 * **Zoom in & out:** Scroll your mouse wheel (or pinch with two fingers).
 * **Freeze / unfreeze the wind:** Press **`Spacebar`**.
